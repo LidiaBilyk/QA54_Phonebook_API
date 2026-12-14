@@ -1,7 +1,10 @@
+import uuid
+
 import pytest
 import requests
 
 from config import TEST_USER_EMAIL, TEST_USER_PASSWORD, API_BASE_URL
+from models.user import User
 
 
 @pytest.fixture
@@ -18,3 +21,10 @@ def auth_token():
 @pytest.fixture
 def auth_headers(auth_token):
     return {"Authorization": f"Bearer {auth_token}"}
+
+@pytest.fixture
+def unique_email():
+    return f"test_{uuid.uuid4().hex[:6]}@gg.com"
+
+def new_user(unique_email):
+    return User(username=unique_email, password="Aa_12345!")
